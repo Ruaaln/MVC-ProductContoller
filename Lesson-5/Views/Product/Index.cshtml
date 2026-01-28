@@ -1,0 +1,59 @@
+﻿@model IEnumerable<AllProductVM>
+
+<link rel="stylesheet" href="~/css/AllProducts.css" />
+
+<div class="ap-toolbar">
+	<form method="get" asp-action="index" asp-controller="Product" class="ap-form">
+		<div class="ap-field">
+			<label for="q">Search</label>
+			<input id="q" name="q" type="text" value="@Context.Request.Query["q"]" placeholder="Product name" />
+		</div>
+
+		<div class="ap-field">
+			<label for="minPrice">Min price</label>
+			<input id="minPrice" name="minPrice" type="number" step="0.01" value="@Context.Request.Query["minPrice"]" placeholder="min price" />
+		</div>
+
+		<div class="ap-field">
+			<label for="maxPrice">Max price</label>
+			<input id="maxPrice" name="maxPrice" type="number" step="0.01" value="@Context.Request.Query["maxPrice"]" placeholder="max price" />
+		</div>
+		<div class="ap-field">
+			<label for="categoryId">Category</label>
+			<select id="categoryId"
+					name="categoryId"
+					class="form-control">
+				<option value="">All</option>
+
+				@foreach (var c in (IEnumerable<ProductCatagori>)ViewBag.categories)
+				{
+					<option value="@c.Id"
+							selected="@(Context.Request.Query["categoryId"] == c.Id.ToString())">
+						@c.Name
+					</option>
+				}
+			</select>
+		</div>
+
+		<div class="ap-actions">
+			<button type="submit" class="ap-btn">Filter</button>
+			<a class="ap-btn ap-btn-secondary" asp-action="index" asp-controller="Product">reset</a>
+		</div>
+	</form>
+</div>
+
+<div class="ap-grid">
+	@foreach (var pro in Model)
+	{
+		<div class="ap-card">
+			<h2 class="ap-title">@pro.Name</h2>
+			<div class="ap-desc">@pro.Description</div>
+			<div class="ap-price">Price: @pro.Price$</div>
+			<div>
+				<a asp-controller="Product" asp-action="Detail" asp-route-id="@pro.Id" class="btn btn-primary"><b>Show detal</b></a>
+				<a asp-controller="Product" asp-action="Deleted" asp-route-id="@pro.Id" class="btn btn-primary"><b>Deleted</b></a>
+
+			</div>
+		</div>
+	}
+</div>

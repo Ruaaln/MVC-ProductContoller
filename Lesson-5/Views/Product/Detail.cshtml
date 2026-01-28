@@ -1,0 +1,55 @@
+﻿@model AllProductVM
+
+<link rel="stylesheet" href="~/css/ProductDetail.css" />
+
+<div class="pd-wrap">
+    <div class="pd-breadcrumb">
+        <a asp-controller="Product" asp-action="Index" class="pd-link">Məhsullar</a>
+        <span class="pd-sep">/</span>
+        <span class="pd-current">@Model.Name</span>
+    </div>
+
+    <div class="pd-card">
+        <div class="pd-left">
+            <div class="pd-image">
+                <div class="pd-image-placeholder">@Model.Name</div>
+            </div>
+        </div>
+
+        <div class="pd-right">
+            <h1 class="pd-title">@Model.Name</h1>
+
+            <div class="pd-row">
+                <div class="pd-price">@Model.Price ₼</div>
+                <div class="pd-chip">@Model.ProductCatagori?.Name</div>
+            </div>
+
+            <div class="pd-desc">
+                @if (!string.IsNullOrWhiteSpace(Model.Description))
+                {
+                    <p>@Model.Description</p>
+                }
+                else
+                {
+                    <p class="pd-muted">Təsvir yoxdur.</p>
+                }
+            </div>
+
+            <div class="pd-meta">
+                <div class="pd-meta-item">
+                    <span class="pd-meta-label">ID</span>
+                    <span class="pd-meta-value">@Model.Id</span>
+                </div>
+                <div class="pd-meta-item">
+                    <span class="pd-meta-label">Əlavə olunma</span>
+                    <span class="pd-meta-value">@DateTime.Now.ToString("dd.MM.yyyy HH:mm")</span>
+                </div>
+            </div>
+
+            <div class="pd-actions">
+                <a asp-controller="Product" asp-action="Index" class="pd-btn pd-btn-secondary">Geri</a>
+                <button type="button" class="pd-btn">Səbətə əlavə et</button>
+            </div>
+        </div>
+    </div>
+</div>

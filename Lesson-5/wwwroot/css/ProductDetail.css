@@ -1,0 +1,165 @@
+﻿.pd-wrap {
+    max-width: 980px;
+    margin: 22px auto;
+    padding: 0 14px;
+}
+
+.pd-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: #555;
+}
+
+.pd-link {
+    color: #1f4fff;
+    text-decoration: none;
+}
+
+.pd-sep {
+    color: #888;
+}
+
+.pd-current {
+    color: #111;
+    font-weight: 600;
+}
+
+.pd-card {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 16px;
+    border: 1px solid #e6e6e6;
+    border-radius: 16px;
+    background: #fff;
+    overflow: hidden;
+}
+
+.pd-left {
+    padding: 14px;
+}
+
+.pd-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border: 1px dashed #d9d9d9;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: #fafafa;
+}
+
+.pd-image-placeholder {
+    padding: 10px 12px;
+    text-align: center;
+    font-weight: 700;
+    color: #444;
+}
+
+.pd-right {
+    padding: 18px 16px 16px;
+}
+
+.pd-title {
+    margin: 0 0 10px;
+    font-size: 26px;
+    line-height: 1.15;
+}
+
+.pd-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.pd-price {
+    font-size: 22px;
+    font-weight: 800;
+    color: #111;
+}
+
+.pd-chip {
+    padding: 6px 10px;
+    border: 1px solid #e6e6e6;
+    border-radius: 999px;
+    font-size: 12px;
+    color: #333;
+    background: #fff;
+}
+
+.pd-desc {
+    font-size: 14px;
+    color: #333;
+    line-height: 1.5;
+    margin: 12px 0 16px;
+}
+
+.pd-muted {
+    color: #777;
+}
+
+.pd-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.pd-meta-item {
+    border: 1px solid #efefef;
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: #fff;
+}
+
+.pd-meta-label {
+    display: block;
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 4px;
+}
+
+.pd-meta-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: #111;
+}
+
+.pd-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.pd-btn {
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 1px solid #1f4fff;
+    background: #1f4fff;
+    color: #fff;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+.pd-btn-secondary {
+    border-color: #d9d9d9;
+    background: #fff;
+    color: #111;
+}
+
+@media (max-width: 820px) {
+    .pd-card {
+        grid-template-columns: 1fr;
+    }
+
+    .pd-meta {
+        grid-template-columns: 1fr;
+    }
+}

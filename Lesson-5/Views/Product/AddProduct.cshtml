@@ -1,0 +1,37 @@
+﻿@model AddProductVM
+
+<form method="post" asp-action="AddProduct" asp-controller="Product">
+
+    <div asp-validation-summary="All"></div>
+
+    <div class="mt-3">
+        <label asp-for="Name">Name</label>
+        <input asp-for="Name" class="form-control" placeholder="Enter Name" />
+        <span asp-validation-for="Name"></span>
+    </div>
+
+    <div class="mt-3">
+        <label asp-for="Price">Price</label>
+        <input asp-for="Price" class="form-control" placeholder="Enter Price" />
+        <span asp-validation-for="Price"></span>
+    </div>
+
+    <div class="mt-3">
+        <label asp-for="Description">Description</label>
+        <input asp-for="Description" class="form-control" placeholder="Enter Description" />
+        <span asp-validation-for="Description"></span>
+    </div>
+
+    <div class="mt-3">
+        <label asp-for="ProductCatagoriId">ProductCatagoriId</label>
+        <select asp-for="ProductCatagoriId" class="form-control">
+            @foreach (var group in ViewBag.groups)
+            {
+                <option value="@group.Id">@group.Name</option>
+            }
+        </select>
+    </div>
+
+
+    <button type="submit" class="btn btn-primary mt-3">Yadda saxla</button>
+</form>

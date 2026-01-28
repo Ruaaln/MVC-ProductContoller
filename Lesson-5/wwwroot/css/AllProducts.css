@@ -1,0 +1,115 @@
+﻿/* wwwroot/css/all-products.css */
+
+.ap-toolbar {
+    margin: 16px 0 22px;
+    padding: 14px;
+    border: 1px solid #e6e6e6;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.ap-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: end;
+}
+
+.ap-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 180px;
+}
+
+    .ap-field label {
+        font-size: 13px;
+        color: #333;
+    }
+
+    .ap-field input {
+        height: 38px;
+        padding: 8px 10px;
+        border: 1px solid #d9d9d9;
+        border-radius: 10px;
+        outline: none;
+    }
+
+        .ap-field input:focus {
+            border-color: #9aa7ff;
+        }
+
+.ap-actions {
+    display: flex;
+    gap: 10px;
+    margin-left: auto;
+}
+
+.ap-btn {
+    height: 38px;
+    padding: 0 14px;
+    border: 1px solid #1f4fff;
+    background: #1f4fff;
+    color: #fff;
+    border-radius: 10px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+.ap-btn-secondary {
+    border-color: #d9d9d9;
+    background: #fff;
+    color: #111;
+}
+
+.ap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+}
+
+.ap-card {
+    border: 1px solid #e6e6e6;
+    border-radius: 14px;
+    padding: 14px;
+    background: #fff;
+}
+
+.ap-title {
+    font-size: 18px;
+    margin: 0 0 8px;
+}
+
+.ap-desc {
+    font-size: 14px;
+    color: #444;
+    margin-bottom: 10px;
+    line-height: 1.35;
+    min-height: 38px;
+}
+
+.ap-price {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.ap-meta {
+    font-size: 12px;
+    color: #666;
+}
+
+@media (max-width: 520px) {
+    .ap-actions {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .ap-btn {
+        flex: 1;
+    }
+}
